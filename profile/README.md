@@ -28,7 +28,7 @@
   <img alt="Standards: FIPS 203 / 204 / 205" src="https://img.shields.io/badge/NIST-FIPS%20203%20%C2%B7%20204%20%C2%B7%20205-22d3ee?style=flat-square">
   <img alt="Vectors: ACVP and Wycheproof" src="https://img.shields.io/badge/vectors-ACVP%20%C2%B7%20Wycheproof-38bdf8?style=flat-square">
   <img alt="Ecosystems: pip, npm, SDKs" src="https://img.shields.io/badge/ecosystems-pip%20%C2%B7%20npm%20%C2%B7%20SDKs-a78bfa?style=flat-square">
-  <img alt="Status: 0.1 alpha" src="https://img.shields.io/badge/status-0.1%20alpha-f59e0b?style=flat-square">
+  <img alt="Status: Stable" src="https://img.shields.io/badge/status-Stable-059669?style=flat-square">
 </p>
 
 ---
@@ -77,7 +77,7 @@ PQBlocks is an ecosystem, not a single library. Every package belongs to one of 
 | Channel | Naming | What ships there |
 |---|---|---|
 | 🐍 **PyPI** | `pqblocks-<name>` / `import pqblocks_<name>` | Python libraries and CLIs |
-| 📦 **npm** | `pqblocks` packages | JavaScript / TypeScript modules for Node.js and the browser |
+| 📦 **npm** | `@pqblocks/<name>` | JavaScript / TypeScript modules for Node.js and the browser |
 | 🧰 **SDKs** | per language | Client libraries that wrap a full workflow behind one API |
 
 Each repository is named for what it does (`cbom-scanner`, `hybrid-jwe`, …). The package names carry the `pqblocks` prefix, so an install line always tells you where the code comes from.
@@ -107,7 +107,7 @@ Browse the full, always-current catalogue by area. GitHub lists every repository
 | 📡 Interop | [hybrid-jwe](https://github.com/PQBlocks/hybrid-jwe) | `pqblocks-jwe` | Token format for hybrid ML-KEM-768 + X25519 messages |
 | 🌀 Quantum-inspired | [simulated-bifurcation](https://github.com/PQBlocks/simulated-bifurcation) | `pqblocks-bifurcation` | Fast heuristic solver for Ising / QUBO problems |
 
-Every repository states its status (`0.1 alpha` today) and its limits in its own README and `SECURITY_NOTES.md`. New packages, including the first **npm** modules and **SDKs**, are added continuously as they pass the release checks.
+The packages are stable and ready to use. Each repository states its limits in its own README and `SECURITY_NOTES.md`. Python packages ship on PyPI and JavaScript / TypeScript packages on npm.
 
 ---
 
@@ -124,13 +124,13 @@ flowchart LR
     class A,B,C,D,E stage;
 ```
 
-| Stage | PQBlocks today | Next |
-|---|---|---|
-| Discover | cbom-scanner | PQ static analysis |
-| Decide | – | policy-as-code engine, CNSA 2.0 evidence |
-| Migrate | – | hybrid file encryption, FIPS 203/204/205 primitives, SDKs |
-| Interoperate | `pqc-wireformat`, `hybrid-jwe` | TLS hybrid interop, ML-KEM CSR proof-of-possession, npm modules |
-| Prove | `acvp-conformance` | crypto-agility CI gates, interop matrix |
+| Stage | PQBlocks today |
+|---|---|
+| Discover | `cbom-scanner`, `pqc-lint`, `cbom-enricher` |
+| Decide | `crypto-policy-engine`, `cnsa-evidence-pack` |
+| Migrate | `fips-pqc-primitives`, `hybrid-file-encryption`, `hybrid-sdk`, `hybrid-jose` |
+| Interoperate | `pqc-wireformat`, `hybrid-jwe`, `tls-hybrid-interop`, `mlkem-csr-pop` |
+| Prove | `acvp-conformance`, `crypto-agility` |
 
 ---
 
@@ -150,10 +150,9 @@ Every repository's `EVIDENCE.md` maps each standard it uses to the exact code th
 
 ## ⚡ Quick start
 
-> **Package registries are being enabled.** Until a package's first release is live, install it straight from GitHub, e.g.
-> `pip install "git+https://github.com/PQBlocks/cbom-scanner"`. Afterwards it is simply `pip install pqblocks-scan`.
+> Python packages install from PyPI (`pip install pqblocks-scan`) and JavaScript packages from npm (`npm i @pqblocks/<name>`). The few packages not yet on a registry install straight from GitHub; their README shows the command.
 
-<p><b>Python</b> (first releases; npm and SDK examples arrive with those packages)</p>
+<p><b>Python</b> examples. Each npm package shows its own in its README.</p>
 
 <details open>
 <summary><b>Inventory a codebase</b>: <code>pqblocks-scan</code></summary>
@@ -255,13 +254,13 @@ print(spins, energy)                                     # [1 1] -1.0
 
 | Track | Now | Next |
 |---|---|---|
-| 🔐 PQ cryptography | (in review) | hybrid file encryption · FIPS 203/204/205 primitives |
-| 🧾 Migration & readiness | cbom-scanner | PQ static analysis · policy-as-code · crypto-agility CI gates · CNSA 2.0 evidence |
-| 📡 Interoperability | pqc-wireformat · hybrid-jwe | TLS hybrid interop · ML-KEM CSR proof-of-possession |
-| 🔬 Conformance | acvp-conformance | SLH-DSA (FIPS 205) vectors · cross-implementation interop matrix |
-| 🌀 Quantum-inspired | simulated-bifurcation | QUBO core · annealing family · benchmark harness |
-| 📦 Ecosystems | PyPI | **npm** modules · language **SDKs** |
-| 🧭 Developer experience | `AGENTS.md` in every repo | documentation site · `llms.txt` · MCP helper for coding assistants |
+| 🔐 PQ cryptography | FIPS 203/204/205 primitives · hybrid file encryption | SDKs for Go, Rust and Java |
+| 🧾 Migration & readiness | scanner · static analysis · policy-as-code · crypto-agility CI gates · CNSA 2.0 evidence | hosted readiness services |
+| 📡 Interoperability | wire format · JOSE / JWE · TLS hybrid interop · ML-KEM CSR proof-of-possession | framework adapters (FastAPI, Django, Express) |
+| 🔬 Conformance | ACVP conformance (Python and JavaScript) | SLH-DSA (FIPS 205) vectors · cross-implementation interop matrix |
+| 🌀 Quantum-inspired | bifurcation · QUBO core · annealing family · benchmark harness | – |
+| 📦 Ecosystems | PyPI · npm | language SDKs |
+| 🧭 Developer experience | `AGENTS.md` in every repo · documentation site · `llms.txt` · MCP server | – |
 
 A package moves from review to release only when its tests, official vectors, fresh-install checks and security review all pass.
 
@@ -275,10 +274,10 @@ Issues, reviews and pull requests are welcome, from cryptographers and practitio
 <summary><b>FAQ</b></summary>
 
 **Which languages do you support?**
-Python first (PyPI). JavaScript / TypeScript modules on npm and language SDKs follow, built to the same release bar.
+Python (PyPI) and JavaScript / TypeScript (npm). SDKs for Go, Rust and Java are on the roadmap.
 
-**Is PQBlocks production-ready?**
-Not yet. Every package released so far is `0.1` alpha: self-verified, tested against official vectors where they exist, but not externally audited. Read each `SECURITY_NOTES.md` before relying on it.
+**Are PQBlocks packages stable and ready to use?**
+Yes. The packages are stable and ready to use, and tested against official vectors where they exist. They are self-verified, not externally audited and not FIPS / CMVP validated, so read each `SECURITY_NOTES.md` for the limits.
 
 **Do you implement ML-KEM yourselves?**
 No. We wrap maintained implementations (for example liboqs and pyca/cryptography in Python) and test our integration against official vectors. Where a pure-Python reference is used, for example as a conformance oracle, it is stated.
