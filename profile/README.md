@@ -34,6 +34,15 @@
   <img alt="Status: Stable" src="https://img.shields.io/badge/status-Stable-059669?style=flat-square">
 </p>
 
+<p align="center">
+  <sub>The PQBlocks MCP server is listed on</sub><br>
+  <a href="https://glama.ai/mcp/servers/PQBlocks/pqblocks-mcp"><img alt="Glama quality score" src="https://glama.ai/mcp/servers/PQBlocks/pqblocks-mcp/badges/score.svg"></a>
+  <a href="https://m8ven.ai/mcp/pqblocks-pqblocks-mcp-vqbf6x?s=readme"><img alt="M8ven score" src="https://m8ven.ai/badge/mcp/pqblocks-pqblocks-mcp-vqbf6x?v=79aca79d6dff4989a5d9d0ae38c48430"></a>
+  <a href="https://mcpservers.org/servers/pqblocks/pqblocks-mcp"><img alt="Listed on mcpservers.org" src="https://mcpservers.org/badge.svg"></a>
+  <a href="https://www.tensorblock.co/mcp/servers/github-pqblocks-pqblocks-mcp-359610b6"><img alt="TensorBlock MCP index" src="https://img.shields.io/badge/TensorBlock-MCP%20index-111827?style=flat-square"></a>
+  <a href="https://pqblocks.github.io/find-us/"><img alt="All listings" src="https://img.shields.io/badge/all%20listings-pqblocks.github.io%2Ffind--us-a78bfa?style=flat-square"></a>
+</p>
+
 ---
 
 ## 🧭 Why PQBlocks
